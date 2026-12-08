@@ -53,6 +53,7 @@
     legend + * { clear: both; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
     .grid .full { grid-column: 1 / -1; }
+    .field[hidden] { display: none; }
     .field label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 6px; }
     .field .hint { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); margin-top: 4px; }
     .req { color: var(--river); }
@@ -213,8 +214,9 @@
               <div class="field"><label for="p1-fit">Fitness level</label><input type="text" id="p1-fit" name="Person 1 – Fitness level"></div>
               <div class="field"><label for="p1-med">Medical conditions</label><input type="text" id="p1-med" name="Person 1 – Medical conditions"></div>
               <div class="field"><label for="p1-diet">Dietary requirements</label><input type="text" id="p1-diet" name="Person 1 – Dietary requirements"></div>
-              <div class="field"><label for="p1-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p1-exp" name="Person 1 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
-              <div class="field"><label for="p1-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p1-lic" name="Person 1 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
+              <div class="field full"><label for="p1-mode">Fishing or cruise only? <span class="req" aria-hidden="true">*</span></label><select id="p1-mode" class="mode" name="Person 1 – Fishing or cruise only" required><option value="">Choose…</option><option>Fishing</option><option>Cruise only</option></select></div>
+              <div class="field fish-only"><label for="p1-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p1-exp" name="Person 1 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+              <div class="field fish-only"><label for="p1-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p1-lic" name="Person 1 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
             </div>
           </div>
           <div class="person" data-person="2" hidden>
@@ -227,8 +229,9 @@
               <div class="field"><label for="p2-fit">Fitness level</label><input type="text" id="p2-fit" name="Person 2 – Fitness level"></div>
               <div class="field"><label for="p2-med">Medical conditions</label><input type="text" id="p2-med" name="Person 2 – Medical conditions"></div>
               <div class="field"><label for="p2-diet">Dietary requirements</label><input type="text" id="p2-diet" name="Person 2 – Dietary requirements"></div>
-              <div class="field"><label for="p2-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p2-exp" name="Person 2 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
-              <div class="field"><label for="p2-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p2-lic" name="Person 2 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
+              <div class="field full"><label for="p2-mode">Fishing or cruise only? <span class="req" aria-hidden="true">*</span></label><select id="p2-mode" class="mode" name="Person 2 – Fishing or cruise only" required><option value="">Choose…</option><option>Fishing</option><option>Cruise only</option></select></div>
+              <div class="field fish-only"><label for="p2-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p2-exp" name="Person 2 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+              <div class="field fish-only"><label for="p2-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p2-lic" name="Person 2 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
             </div>
           </div>
           <div class="person" data-person="3" hidden>
@@ -241,8 +244,9 @@
               <div class="field"><label for="p3-fit">Fitness level</label><input type="text" id="p3-fit" name="Person 3 – Fitness level"></div>
               <div class="field"><label for="p3-med">Medical conditions</label><input type="text" id="p3-med" name="Person 3 – Medical conditions"></div>
               <div class="field"><label for="p3-diet">Dietary requirements</label><input type="text" id="p3-diet" name="Person 3 – Dietary requirements"></div>
-              <div class="field"><label for="p3-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p3-exp" name="Person 3 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
-              <div class="field"><label for="p3-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p3-lic" name="Person 3 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
+              <div class="field full"><label for="p3-mode">Fishing or cruise only? <span class="req" aria-hidden="true">*</span></label><select id="p3-mode" class="mode" name="Person 3 – Fishing or cruise only" required><option value="">Choose…</option><option>Fishing</option><option>Cruise only</option></select></div>
+              <div class="field fish-only"><label for="p3-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p3-exp" name="Person 3 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+              <div class="field fish-only"><label for="p3-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p3-lic" name="Person 3 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
             </div>
           </div>
           <div class="person" data-person="4" hidden>
@@ -255,8 +259,9 @@
               <div class="field"><label for="p4-fit">Fitness level</label><input type="text" id="p4-fit" name="Person 4 – Fitness level"></div>
               <div class="field"><label for="p4-med">Medical conditions</label><input type="text" id="p4-med" name="Person 4 – Medical conditions"></div>
               <div class="field"><label for="p4-diet">Dietary requirements</label><input type="text" id="p4-diet" name="Person 4 – Dietary requirements"></div>
-              <div class="field"><label for="p4-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p4-exp" name="Person 4 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
-              <div class="field"><label for="p4-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p4-lic" name="Person 4 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
+              <div class="field full"><label for="p4-mode">Fishing or cruise only? <span class="req" aria-hidden="true">*</span></label><select id="p4-mode" class="mode" name="Person 4 – Fishing or cruise only" required><option value="">Choose…</option><option>Fishing</option><option>Cruise only</option></select></div>
+              <div class="field fish-only"><label for="p4-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p4-exp" name="Person 4 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+              <div class="field fish-only"><label for="p4-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p4-lic" name="Person 4 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
             </div>
           </div>
           </div>
@@ -370,11 +375,17 @@
       var n = +count.value;
       document.querySelectorAll('.person').forEach(function (b) {
         var on = +b.dataset.person <= n; b.hidden = !on;
-        b.querySelectorAll('input, select, textarea').forEach(function (el) { if (el.id !== 'same1') el.disabled = !on; });
+        var fishing = b.querySelector('.mode').value === 'Fishing';
+        b.querySelectorAll('.fish-only').forEach(function (f) { f.hidden = !fishing; });
+        b.querySelectorAll('input, select, textarea').forEach(function (el) {
+          if (el.id === 'same1') return;
+          el.disabled = !on || (!!el.closest('.fish-only') && !fishing);
+        });
       });
       document.querySelectorAll('[data-people-label]').forEach(function (el) { el.textContent = n + (n === 1 ? ' person' : ' people'); });
     }
     count.addEventListener('change', showPeople); showPeople();
+    document.querySelectorAll('.mode').forEach(function (m) { m.addEventListener('change', showPeople); });
 
     // "Same as Main Contact" for person 1
     var same = document.getElementById('same1');
