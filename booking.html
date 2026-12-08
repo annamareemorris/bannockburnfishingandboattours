@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book your trip | Bannockburn Fishing &amp; Boat Tours</title>
+  <meta name="description" content="Inquiry and booking form for Bannockburn Fishing &amp; Boat Tours, Bannockburn Inlet &amp; Kawarau Arm, Central Otago.">
+  <link rel="canonical" href="https://bannockburnfishingandboattours.co.nz/booking.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --river: #0e7490; --river-deep: #075985; --aqua: #22b8cf; --aqua-light: #cffafe;
+      --sand: #f0f8fb; --ink: #0b2533; --muted: #3d5566; --line: #cfe3ea;
+      --white: #ffffff; --radius: 14px; --max: 1120px; --danger: #b42318;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Work Sans", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--sand); line-height: 1.6; font-size: 17px; }
+    img { max-width: 100%; display: block; }
+    a { color: var(--river); }
+    h1, h2, h3 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; line-height: 1.15; margin: 0 0 .5em; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Header (same as main page) */
+    .site-header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .brand { font-family: "DM Serif Display", Georgia, serif; font-size: 1.25rem; color: var(--river-deep); text-decoration: none; }
+    .nav { display: flex; gap: 28px; }
+    .nav a { color: var(--river-deep); text-decoration: none; font-weight: 600; font-size: .95rem; }
+    .nav a:hover, .nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+    .menu-btn { display: none; background: rgba(255,255,255,.7); border: 1px solid var(--river-deep); color: var(--river-deep); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: .9rem; cursor: pointer; }
+
+    /* Photo banner (same river photo, no tint) */
+    .page-hero { background: var(--river-deep) url("images/hero.jpg") center top / cover no-repeat; padding: 96px 0 80px; min-height: 380px; display: flex; align-items: flex-start; }
+    .page-hero .wrap { width: 100%; }
+    .page-hero h1 { color: var(--river-deep); font-size: clamp(2.2rem, 5vw, 3.6rem); text-shadow: 0 1px 12px rgba(255,255,255,.55); margin: 0 0 .2em; }
+    .page-hero p { color: var(--river-deep); font-weight: 500; font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 46ch; margin: 0; text-shadow: 0 1px 10px rgba(255,255,255,.7); }
+
+    .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 600; color: var(--river); margin: 0 0 8px; }
+
+    /* Buttons */
+    .btn { display: inline-block; text-decoration: none; font: inherit; font-weight: 600; padding: 14px 30px; border-radius: 999px; border: 0; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-solid { background: var(--river); color: var(--white); }
+    .btn-solid:hover { background: var(--river-deep); }
+    .btn[disabled] { opacity: .6; cursor: wait; transform: none; }
+
+    /* Form controls */
+    fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    legend { padding: 0; float: left; width: 100%; }
+    legend + * { clear: both; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+    .grid .full { grid-column: 1 / -1; }
+    .field label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 6px; }
+    .field .hint { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); margin-top: 4px; }
+    .req { color: var(--river); }
+    input[type=text], input[type=email], input[type=tel], input[type=date], select, textarea {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--white);
+      border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; min-height: 48px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--river); box-shadow: 0 0 0 3px rgba(14,116,144,.18); }
+    .was-validated :invalid { border-color: var(--danger); }
+    .trip-option { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border: 2px solid var(--river); border-radius: 12px; background: #e9f7fa; cursor: pointer; }
+    .trip-option input { width: 20px; height: 20px; accent-color: var(--river); }
+    .trip-option strong { display: block; font-size: 1.05rem; }
+    .trip-option span { color: var(--muted); font-size: .92rem; }
+    .person { border: 1.5px solid var(--line); border-radius: 12px; padding: 20px; background: var(--white); }
+    .person + .person { margin-top: 16px; }
+    .person h3 { font-size: 1.35rem; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between; }
+    .same { font-family: "Work Sans", sans-serif; font-size: .9rem; font-weight: 500; color: var(--river-deep); display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+    .same input { width: 18px; height: 18px; accent-color: var(--river); }
+    .privacy { font-size: .88rem; color: var(--muted); margin: 10px 0 0; }
+    .checks { display: grid; gap: 12px; }
+    .check { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; cursor: pointer; }
+    .check input { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--river); }
+    .form-msg { margin-top: 16px; padding: 14px 16px; border-radius: 10px; display: none; font-weight: 500; }
+    .form-msg.show { display: block; }
+    .form-msg.ok { background: #e7f6ee; color: #14532d; }
+    .form-msg.err { background: #fdecea; color: var(--danger); }
+    .form-msg.info { background: #e9f7fa; color: var(--river-deep); }
+    .hp { position: absolute; left: -9999px; }
+
+    /* Finer details */
+    .finer { padding: 64px 0 80px; }
+    .finer h2 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); }
+    details.fd { background: var(--white); border-radius: 12px; border: 1px solid var(--line); margin-top: 12px; }
+    details.fd summary { cursor: pointer; padding: 18px 22px; font-weight: 600; color: var(--river-deep); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    details.fd summary::-webkit-details-marker { display: none; }
+    details.fd summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--river); }
+    details.fd[open] summary::after { content: "\2212"; }
+    details.fd .fd-body { padding: 0 22px 20px; color: #24404c; font-size: .98rem; }
+    details.fd .fd-body h4 { font-family: "Work Sans", sans-serif; font-size: 1rem; margin: 16px 0 4px; color: var(--ink); }
+    details.fd .fd-body ul { padding-left: 20px; }
+    details.fd .fd-body li { margin-bottom: 8px; }
+    .pdf-link { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; text-decoration: none; margin-top: 6px; }
+    .pdf-link svg { width: 18px; height: 18px; }
+
+    /* Footer */
+    .site-footer { background: var(--river-deep); color: rgba(255,255,255,.85); padding: 40px 0; font-size: .92rem; }
+    .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .menu-btn { display: inline-block; }
+      .nav { display: none; position: absolute; top: 70px; right: 16px; left: 16px; flex-direction: column; gap: 0; background: var(--river-deep); border-radius: 12px; padding: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 14px; color: var(--white); }
+      .page-hero { min-height: 320px; padding-top: 104px; background-size: auto 820px; background-position: 30% 0; }
+    }
+
+    /* Version B: sidebar summary + stepped form */
+    .layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 36px; align-items: start; padding-top: 48px; }
+    .aside { position: sticky; top: 24px; background: linear-gradient(160deg, var(--river) 0%, var(--river-deep) 100%); color: var(--white); border-radius: 18px; padding: 28px; }
+    .aside .eyebrow { color: var(--aqua-light); }
+    .aside h2 { font-size: 1.7rem; margin-bottom: 14px; }
+    .aside ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px; }
+    .aside li { display: flex; gap: 10px; align-items: flex-start; font-size: .98rem; }
+    .aside li svg { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 3px; color: var(--aqua-light); }
+    .aside .docs { border-top: 1px solid rgba(255,255,255,.25); padding-top: 16px; display: grid; gap: 8px; }
+    .aside .docs a { color: var(--white); }
+    .aside .phone { display: block; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.25); color: var(--white); text-decoration: none; font-weight: 600; }
+    .aside .phone span { display: block; font-weight: 400; font-size: .9rem; opacity: .85; }
+    .steps .sec { background: var(--white); border-radius: 16px; padding: 28px 30px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(8,47,73,.06); }
+    .steps .sec + .sec { margin-top: 18px; }
+    .sec-h { margin-bottom: 16px; }
+    .sec-h .step { display: block; text-transform: uppercase; letter-spacing: .14em; font-size: .74rem; font-weight: 600; color: var(--river); }
+    .sec-h h2 { margin: 2px 0 0; font-size: 1.6rem; }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } .aside { position: static; } }
+    @media (max-width: 720px) { .steps .sec { padding: 22px 18px; } }
+
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Bannockburn Fishing &amp; Boat Tours</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav">
+        <a href="index.html#experiences">Experiences</a>
+        <a href="index.html#about">About Roger</a>
+        <a href="index.html#details">Trip details</a>
+        <a href="index.html#boat">The boat</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="booking.html" aria-current="page">Book now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" aria-label="Book your trip">
+      <div class="wrap">
+        <h1>Book your trip</h1>
+        <p>Inquiry and booking form for Bannockburn Fishing &amp; Boat Tours.</p>
+      </div>
+    </section>
+    <div class="wrap layout">
+      <aside class="aside" aria-label="Your trip">
+        <p class="eyebrow">Your trip</p>
+        <h2>Bannockburn Inlet &amp; Kawarau Arm</h2>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>By the hour or by the day</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 20"/></svg><span>Up to 4 passengers · booking for <strong data-people-label>1 person</strong></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Bring a hat, sunglasses and sunscreen. A current fishing licence if you are fishing.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Maritime NZ certified · Member NZPFGA</span></li>
+        </ul>
+        <div class="docs">
+          <a class="pdf-link" href="docs/DBFNZ-Health-and-Safety-Dec-2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="M9 15l3 3 3-3"/></svg> Health &amp; Safety disclosure</a>
+          <a class="pdf-link" href="docs/terms-and-conditions.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="M9 15l3 3 3-3"/></svg> Terms and Conditions</a>
+          <a class="pdf-link" href="docs/rules-for-drift-boat-fishing.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="M9 15l3 3 3-3"/></svg> Rules for Drift Boat Fishing</a>
+        </div>
+        <a class="phone" href="tel:+6421436870"><span>Prefer to talk?</span>Call Roger +64 21 436 870</a>
+      </aside>
+      <div class="steps">
+      <form id="booking-form" novalidate>
+        <input type="hidden" name="access_key" value="748d9b99-72dd-42da-a389-b5a7fb91ccaa">
+        <input type="hidden" name="subject" value="New booking request – Bannockburn Fishing &amp; Boat Tours">
+        <input type="hidden" name="from_name" value="Bannockburn Fishing &amp; Boat Tours website">
+        <fieldset class="sec">
+          <legend class="sec-h"><span class="step">Step 1 of 6</span><h2>Type of trip</h2></legend>
+          <label class="trip-option"><input type="radio" name="Type of trip" value="Bannockburn Inlet &amp; Kawarau Arm" checked required>
+            <div><strong>Bannockburn Inlet &amp; Kawarau Arm</strong><span>By the hour or by the day · up to 4 passengers</span></div></label>
+          <div class="grid" style="margin-top:18px">
+            <div class="field"><label for="date">Preferred date <span class="req" aria-hidden="true">*</span></label><input type="date" id="date" name="Preferred date" required></div>
+          </div>
+        </fieldset>
+        <fieldset class="sec">
+          <legend class="sec-h"><span class="step">Step 2 of 6</span><h2>Main contact</h2></legend>
+          <div class="grid">
+            <div class="field"><label for="m-first">Firstname <span class="req" aria-hidden="true">*</span></label><input type="text" id="m-first" name="Main contact – Firstname" autocomplete="given-name" required></div>
+            <div class="field"><label for="m-last">Lastname <span class="req" aria-hidden="true">*</span></label><input type="text" id="m-last" name="Main contact – Lastname" autocomplete="family-name" required></div>
+            <div class="field"><label for="m-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="m-email" name="Main contact – Email" autocomplete="email" required></div>
+            <div class="field"><label for="m-phone">Phone <span class="req" aria-hidden="true">*</span></label><input type="tel" id="m-phone" name="Main contact – Phone" autocomplete="tel" required></div>
+            <div class="field full"><label for="m-address">Home address <span class="req" aria-hidden="true">*</span></label><textarea id="m-address" name="Main contact – Home address" autocomplete="street-address" rows="3" required></textarea></div>
+          </div>
+        </fieldset>
+        <fieldset class="sec">
+          <legend class="sec-h"><span class="step">Step 3 of 6</span><h2>Who is coming</h2></legend>
+          <div class="grid"><div class="field"><label for="count">Number of people <span class="req" aria-hidden="true">*</span></label>
+            <select id="count" name="Number of people" required><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option></select></div></div>
+          <div style="margin-top:18px">
+          <div class="person" data-person="1">
+            <h3><span>Person #1</span><label class="same"><input type="checkbox" id="same1"> Same as Main Contact</label></h3>
+            <div class="grid">
+              <div class="field"><label for="p1-first">Firstname <span class="req" aria-hidden="true">*</span></label><input type="text" id="p1-first" name="Person 1 – Firstname" autocomplete="off" required></div>
+              <div class="field"><label for="p1-last">Lastname <span class="req" aria-hidden="true">*</span></label><input type="text" id="p1-last" name="Person 1 – Lastname" autocomplete="off" required></div>
+              <div class="field full"><label for="p1-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="p1-email" name="Person 1 – Email" autocomplete="off" required></div>
+              <div class="field"><label for="p1-age">Age</label><input type="text" id="p1-age" name="Person 1 – Age" inputmode="numeric"></div>
+              <div class="field"><label for="p1-fit">Fitness level</label><input type="text" id="p1-fit" name="Person 1 – Fitness level"></div>
+              <div class="field"><label for="p1-med">Medical conditions</label><input type="text" id="p1-med" name="Person 1 – Medical conditions"></div>
+              <div class="field"><label for="p1-diet">Dietary requirements</label><input type="text" id="p1-diet" name="Person 1 – Dietary requirements"></div>
+              <div class="field"><label for="p1-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p1-exp" name="Person 1 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+              <div class="field"><label for="p1-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p1-lic" name="Person 1 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
+            </div>
+          </div>
+          <div class="person" data-person="2" hidden>
+            <h3><span>Person #2</span></h3>
+            <div class="grid">
+              <div class="field"><label for="p2-first">Firstname <span class="req" aria-hidden="true">*</span></label><input type="text" id="p2-first" name="Person 2 – Firstname" autocomplete="off" required></div>
+              <div class="field"><label for="p2-last">Lastname <span class="req" aria-hidden="true">*</span></label><input type="text" id="p2-last" name="Person 2 – Lastname" autocomplete="off" required></div>
+              <div class="field full"><label for="p2-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="p2-email" name="Person 2 – Email" autocomplete="off" required></div>
+              <div class="field"><label for="p2-age">Age</label><input type="text" id="p2-age" name="Person 2 – Age" inputmode="numeric"></div>
+              <div class="field"><label for="p2-fit">Fitness level</label><input type="text" id="p2-fit" name="Person 2 – Fitness level"></div>
+              <div class="field"><label for="p2-med">Medical conditions</label><input type="text" id="p2-med" name="Person 2 – Medical conditions"></div>
+              <div class="field"><label for="p2-diet">Dietary requirements</label><input type="text" id="p2-diet" name="Person 2 – Dietary requirements"></div>
+              <div class="field"><label for="p2-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p2-exp" name="Person 2 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+              <div class="field"><label for="p2-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p2-lic" name="Person 2 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
+            </div>
+          </div>
+          <div class="person" data-person="3" hidden>
+            <h3><span>Person #3</span></h3>
+            <div class="grid">
+              <div class="field"><label for="p3-first">Firstname <span class="req" aria-hidden="true">*</span></label><input type="text" id="p3-first" name="Person 3 – Firstname" autocomplete="off" required></div>
+              <div class="field"><label for="p3-last">Lastname <span class="req" aria-hidden="true">*</span></label><input type="text" id="p3-last" name="Person 3 – Lastname" autocomplete="off" required></div>
+              <div class="field full"><label for="p3-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="p3-email" name="Person 3 – Email" autocomplete="off" required></div>
+              <div class="field"><label for="p3-age">Age</label><input type="text" id="p3-age" name="Person 3 – Age" inputmode="numeric"></div>
+              <div class="field"><label for="p3-fit">Fitness level</label><input type="text" id="p3-fit" name="Person 3 – Fitness level"></div>
+              <div class="field"><label for="p3-med">Medical conditions</label><input type="text" id="p3-med" name="Person 3 – Medical conditions"></div>
+              <div class="field"><label for="p3-diet">Dietary requirements</label><input type="text" id="p3-diet" name="Person 3 – Dietary requirements"></div>
+              <div class="field"><label for="p3-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p3-exp" name="Person 3 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+              <div class="field"><label for="p3-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p3-lic" name="Person 3 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
+            </div>
+          </div>
+          <div class="person" data-person="4" hidden>
+            <h3><span>Person #4</span></h3>
+            <div class="grid">
+              <div class="field"><label for="p4-first">Firstname <span class="req" aria-hidden="true">*</span></label><input type="text" id="p4-first" name="Person 4 – Firstname" autocomplete="off" required></div>
+              <div class="field"><label for="p4-last">Lastname <span class="req" aria-hidden="true">*</span></label><input type="text" id="p4-last" name="Person 4 – Lastname" autocomplete="off" required></div>
+              <div class="field full"><label for="p4-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="p4-email" name="Person 4 – Email" autocomplete="off" required></div>
+              <div class="field"><label for="p4-age">Age</label><input type="text" id="p4-age" name="Person 4 – Age" inputmode="numeric"></div>
+              <div class="field"><label for="p4-fit">Fitness level</label><input type="text" id="p4-fit" name="Person 4 – Fitness level"></div>
+              <div class="field"><label for="p4-med">Medical conditions</label><input type="text" id="p4-med" name="Person 4 – Medical conditions"></div>
+              <div class="field"><label for="p4-diet">Dietary requirements</label><input type="text" id="p4-diet" name="Person 4 – Dietary requirements"></div>
+              <div class="field"><label for="p4-exp">Fishing experience <span class="req" aria-hidden="true">*</span></label><select id="p4-exp" name="Person 4 – Fishing experience" required><option value="">Choose…</option><option>Beginner</option><option>Novice</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+              <div class="field"><label for="p4-lic">Fishing licence <span class="req" aria-hidden="true">*</span></label><select id="p4-lic" name="Person 4 – Fishing licence" required><option value="">Choose…</option><option>No licence</option><option>Day licence</option><option>Multiday licence</option><option>Full season</option><option>Full season with backcountry</option></select></div>
+            </div>
+          </div>
+          </div>
+          <p class="privacy">Age, fitness, medical and dietary details are sent only to Roger, for the safety and comfort of your trip.</p>
+        </fieldset>
+        <fieldset class="sec">
+          <legend class="sec-h"><span class="step">Step 4 of 6</span><h2>Emergency contact</h2></legend>
+          <div class="grid">
+            <div class="field"><label for="e-first">Firstname <span class="req" aria-hidden="true">*</span></label><input type="text" id="e-first" name="Emergency contact – Firstname" required></div>
+            <div class="field"><label for="e-last">Lastname <span class="req" aria-hidden="true">*</span></label><input type="text" id="e-last" name="Emergency contact – Lastname" required></div>
+            <div class="field"><label for="e-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="e-email" name="Emergency contact – Email" required></div>
+            <div class="field"><label for="e-phone">Phone <span class="req" aria-hidden="true">*</span></label><input type="tel" id="e-phone" name="Emergency contact – Phone" required></div>
+          </div>
+        </fieldset>
+        <fieldset class="sec">
+          <legend class="sec-h"><span class="step">Step 5 of 6</span><h2>Anything else</h2></legend>
+          <div class="grid">
+            <div class="field full"><label for="comments">Comments</label><textarea id="comments" name="Comments" rows="4"></textarea></div>
+            <div class="field full"><label for="hear">How did you hear about us?</label><input type="text" id="hear" name="How did you hear about us?"><span class="hint">eg. Search engine, social media (twitter), magazine advertisement, hotel manager, previous client...</span></div>
+          </div>
+        </fieldset>
+        <fieldset class="sec">
+          <legend class="sec-h"><span class="step">Step 6 of 6</span><h2>Agreements</h2></legend>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="Read the Health &amp; Safety disclosure" value="Yes" required><span>I have read the <a href="docs/DBFNZ-Health-and-Safety-Dec-2026.pdf" target="_blank" rel="noopener">Health &amp; Safety disclosure</a> <span class="req" aria-hidden="true">*</span></span></label>
+            <label class="check"><input type="checkbox" name="Agree to the photo/video release" value="Yes" required><span>Agree to the photo/video release <span class="req" aria-hidden="true">*</span></span></label>
+            <label class="check"><input type="checkbox" name="Agree to Terms and Conditions" value="Yes" required><span>I agree to <a href="docs/terms-and-conditions.pdf" target="_blank" rel="noopener">Terms and Conditions</a> <span class="req" aria-hidden="true">*</span></span></label>
+          </div>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div style="margin-top:24px"><button type="submit" class="btn btn-solid" id="submit-btn">Submit booking request</button></div>
+          <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
+        </fieldset>
+      </form>
+      </div>
+    </div>
+    <section class="finer" id="finer-details">
+      <div class="wrap" style="max-width:880px">
+        <p class="eyebrow">Before you book</p>
+        <h2>The Finer Details..</h2>
+
+        <details class="fd">
+          <summary>Rules for Drift Boat Fishing</summary>
+          <div class="fd-body">
+            <p>Fishing in a drift boat is really fairly simple if you pay attention to a few rules. There are three stations on a normal drift boat with the guide in the centre on the oars, an angler in the forward position and an angler behind the guide in the rear position.</p>
+            <ul>
+              <li>The forward angler is going to have the advantage as he or she will get to the fish first and they are in the sight line of the guide. The guide will be able to direct the forward angler with greater ease simply because they are in front of them. Determine who is going to fish from the front and for how long, and then switch back and forth over the course of the trip. There will be a number of times when the boat is stopped for either wading a stretch of water or having lunch. It is easy to switch then, never while the boat is moving.</li>
+              <li>Each angler gets 180 degrees of fishing area with the oars essentially being the dividing line. If you stuck the oars straight out from the boat, the front angler would be able to fish everything in front of them and the rear angler everything behind them. If you cast past that line or allow a drift to go back past that imaginary line, you are poaching as well as creating opportunities for the line to get caught on the oars.</li>
+              <li>Be aware of your cast and where the fly-line is going on the back cast. If you’re fishing the left bank, you’re in the rear, and you’re right handed, then you’re going to have to adjust your cast to directly over your head or turn and cast backwards. A normal cast will have that fly whipping right by the guide’s head. Pay attention. The same applies in the front if you’re fishing the right bank and you’re right handed. The guide will always do his best to put you in a good position, but you need to be smart and pay attention as well. Your cast, your responsibility</li>
+              <li>Depending on your level of expertise, your guide is going to be communicating with you. Listen to what they say. Sometimes it will be about fishing, sometimes about the natural surroundings and what you’re seeing, and other times it may be about safety. Pay attention. You may learn something or you may survive. Both good reasons to listen.</li>
+              <li>If the guide is stopping the boat for lunch or to fish a stretch of river, don’t go jumping out of the boat until he tells you to. Allow him or her to do their job and take the precautions necessary to keep all of you safe on the river.</li>
+              <li>Once on the river, there is no turning back. Bring rain gear and dry clothes in a waterproof pack just in case you fall in while wading and/or getting in and out of the boat. It happens. It’s a long trip down the river in wet clothes. Make sure you have the appropriate clothes if the weather is cold. Bring a spare rod and reel outfit in case of an accident. Generally, the guide will have fly-fishing gear but it’s better to have two than one.</li>
+              <li>You’re going to be wearing waders, as you will probably be getting out to fish. Even if you’re wet wading you’re going to be wearing a wader-boot of some sort. NOTE: Do not wear rubber-soled wading shoes with studs. Your guide is not going to be happy with studs scratching up the floor of his boat. If you feel the need for extra traction when you get out there are many devices you can slide onto your boot once you’re out of the boat.</li>
+            </ul>
+            <a class="pdf-link" href="docs/rules-for-drift-boat-fishing.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="M9 15l3 3 3-3"/></svg> Rules for Drift Boat Fishing (PDF)</a>
+          </div>
+        </details>
+
+        <details class="fd">
+          <summary>Health &amp; Safety disclosure</summary>
+          <div class="fd-body">
+            <p>NB; All Waiver’s and SOP’s must be read &amp; signed !!</p>
+            <a class="pdf-link" href="docs/DBFNZ-Health-and-Safety-Dec-2026.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="M9 15l3 3 3-3"/></svg> Health &amp; Safety disclosure (PDF)</a>
+          </div>
+        </details>
+
+        <details class="fd">
+          <summary>Terms and Conditions, Cancellations &amp; Bad Weather</summary>
+          <div class="fd-body">
+            <h4>Cancellations Policy</h4>
+            <p>To confirm a booking a 50% non-refundable deposit is required. Anglers will be supplied a deposit invoice. The balance and final payment due 30 days prior to trip. Any expenses for fuel, accommodation, Food etc to be paid by CC at completion of the trip.</p>
+            <p>If Bannockburn Fishing &amp; Boat Tours, trading as Our Man in New Zealand Ltd (OMINZ Ltd), can replace the days with another booking of similar length and cost a refund will be considered – this is at the discretion of OMINZ Ltd.</p>
+            <p>Only the guide can postpone or cancel single day expeditions due to inclement weather or river conditions or any factors that may compromise the safety of the client/s and/or guide/s. All single day expeditions that cannot be postponed under these conditions the trip will be cancelled..</p>
+            <p>NB. On multi day expeditions the guide will always endeavour to do their best to take you to the best available water on any day of the expedition due to the weather and river conditions – however the weather is outside of our control so there will be no refunds given on any days lost due to adverse weather/river conditions during multi day expeditions.</p>
+            <p>It is strongly recommended that you have travel insurance.</p>
+            <h4>Bad Weather Policy</h4>
+            <p>We will offer you the best alternative under the conditions.</p>
+            <h4>Payment Methods</h4>
+            <p>Preferred methods of payment: Bank Transfer, Amex, Visa, Mastercard. All cards subject to a 3.5% surcharge</p>
+            <p>All prices are quoted in New Zealand dollars and exclude statutory Goods and Service Tax (GST) of 15%</p>
+            <a class="pdf-link" href="docs/terms-and-conditions.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="M9 15l3 3 3-3"/></svg> Terms and Conditions (PDF)</a>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; <span id="year">2026</span> Bannockburn Fishing &amp; Boat Tours</span>
+      <span>Trading as OMINZ Ltd</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // mobile menu
+    var mbtn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+    mbtn.addEventListener('click', function () { var o = nav.classList.toggle('open'); mbtn.setAttribute('aria-expanded', o); });
+
+    var form = document.getElementById('booking-form');
+    // no past dates
+    var d = document.getElementById('date'); var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
+    d.min = t.toISOString().slice(0, 10);
+
+    // show one block per person; hidden blocks are disabled so they are neither required nor sent
+    var count = document.getElementById('count');
+    function showPeople() {
+      var n = +count.value;
+      document.querySelectorAll('.person').forEach(function (b) {
+        var on = +b.dataset.person <= n; b.hidden = !on;
+        b.querySelectorAll('input, select, textarea').forEach(function (el) { if (el.id !== 'same1') el.disabled = !on; });
+      });
+      document.querySelectorAll('[data-people-label]').forEach(function (el) { el.textContent = n + (n === 1 ? ' person' : ' people'); });
+    }
+    count.addEventListener('change', showPeople); showPeople();
+
+    // "Same as Main Contact" for person 1
+    var same = document.getElementById('same1');
+    var pairs = [['m-first', 'p1-first'], ['m-last', 'p1-last'], ['m-email', 'p1-email']];
+    function copyMain() { if (!same.checked) return; pairs.forEach(function (p) { document.getElementById(p[1]).value = document.getElementById(p[0]).value; }); }
+    same.addEventListener('change', function () {
+      pairs.forEach(function (p) { document.getElementById(p[1]).readOnly = same.checked; });
+      if (!same.checked) pairs.forEach(function (p) { document.getElementById(p[1]).value = ''; });
+      copyMain();
+    });
+    pairs.forEach(function (p) { document.getElementById(p[0]).addEventListener('input', copyMain); });
+
+    // submit via Web3Forms (stays on this page)
+    var msg = document.getElementById('form-msg'), sbtn = document.getElementById('submit-btn');
+    function say(kind, text) { msg.className = 'form-msg show ' + kind; msg.textContent = text; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        var bad = form.querySelector(':invalid'); if (bad) { bad.focus(); bad.scrollIntoView({ block: 'center' }); }
+        say('err', 'Please fill in the fields marked * and tick the three boxes.');
+        return;
+      }
+      var data = Object.fromEntries(new FormData(form).entries());
+      data.replyto = data['Main contact – Email'];
+      if (data.access_key.indexOf('YOUR_') === 0) {
+        say('info', 'Preview only: this form is not connected yet, so nothing was sent. Once Roger’s Web3Forms key is added, bookings will be emailed to roger@ourmaninnewzealand.com.');
+        return;
+      }
+      sbtn.disabled = true; sbtn.textContent = 'Sending…';
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j.success) { form.reset(); showPeople(); form.classList.remove('was-validated'); say('ok', 'Thank you! Your booking request has been sent to Roger. He will be in touch to confirm.'); }
+          else { say('err', 'Sorry, something went wrong sending your request. Please try again, or call Roger on +64 21 436 870.'); }
+        })
+        .catch(function () { say('err', 'Sorry, your request could not be sent. Please check your connection and try again, or call Roger on +64 21 436 870.'); })
+        .finally(function () { sbtn.disabled = false; sbtn.textContent = 'Submit booking request'; });
+    });
+  </script>
+</body>
+</html>
