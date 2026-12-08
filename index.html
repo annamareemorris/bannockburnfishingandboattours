@@ -73,6 +73,9 @@
     .nav { display: flex; gap: 28px; }
     .nav a { color: var(--river-deep); text-decoration: none; font-weight: 600; font-size: .95rem; }
     .nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+    .nav { align-items: center; }
+    .nav a.nav-book { background: var(--river-deep); color: var(--white); padding: 9px 20px; border-radius: 999px; box-shadow: 0 2px 10px rgba(8,47,73,.25); }
+    .nav a.nav-book:hover { background: var(--river); text-decoration: none; }
     .menu-btn { display: none; background: rgba(255,255,255,.7); border: 1px solid var(--river-deep); color: var(--river-deep); border-radius: 8px; padding: 6px 12px; font: inherit; font-size: .9rem; cursor: pointer; }
 
     /* ---------- Hero ---------- */
@@ -108,6 +111,8 @@
     .btn-primary:hover { background: #e0f7fb; }
     .btn-ghost { color: var(--white); border: 1px solid rgba(255,255,255,.7); margin-left: 10px; }
     .btn-ghost:hover { background: rgba(255,255,255,.12); }
+    .btn-book { font-size: 1.1rem; padding: 16px 36px; box-shadow: 0 0 0 4px rgba(34,184,207,.6), 0 8px 22px rgba(8,47,73,.35); }
+    .btn-book::after { content: " \2192"; }
 
     /* ---------- Sections ---------- */
     section { padding: 96px 0; }
@@ -197,6 +202,8 @@
     .contact .phone:hover { color: var(--river); }
     .contact .btn-primary { background: var(--river); color: var(--white); }
     .contact .btn-primary:hover { background: var(--river-deep); }
+    .contact .btn-book { background: var(--river-deep); }
+    .contact .btn-book:hover { background: var(--river); }
 
     /* Map */
     .map-section { padding: 72px 0 96px; }
@@ -231,6 +238,8 @@
       }
       .nav.open { display: flex; }
       .nav a { padding: 12px 14px; color: var(--white); }
+      .nav { align-items: stretch; }
+      .nav a.nav-book { background: var(--white); color: var(--river-deep); text-align: center; margin-top: 6px; box-shadow: none; }
       .btn-ghost { margin-left: 0; margin-top: 10px; }
       .hero { min-height: 86vh; }
     }
@@ -249,7 +258,7 @@
         <a href="#boat">The boat</a>
         <a href="#credentials">Safety</a>
         <a href="#contact">Contact</a>
-        <a href="booking.html">Book now</a>
+        <a class="nav-book" href="booking.html">Book now</a>
       </nav>
     </div>
   </header>
@@ -267,7 +276,7 @@
           <span class="badge">Up to 4 passengers</span>
           <span class="badge">Maritime NZ certified</span>
         </div>
-        <a class="btn btn-primary" href="booking.html">Book now</a>
+        <a class="btn btn-primary btn-book" href="booking.html">Book now</a>
         <a class="btn btn-ghost" href="#contact">Contact Roger</a>
         <a class="btn btn-ghost" href="#experiences">See the experiences</a>
         </div>
@@ -412,7 +421,7 @@
         <a class="phone" href="tel:+6421436870">+64 21 436 870</a>
         <br>
         <a class="btn btn-primary" href="tel:+6421436870">Call Roger</a>
-        <a class="btn btn-primary" href="booking.html" style="margin-left:10px">Book online</a>
+        <a class="btn btn-primary btn-book" href="booking.html" style="margin-left:14px">Book online</a>
       </div>
     </section>
 
